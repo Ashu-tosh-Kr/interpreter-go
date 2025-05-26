@@ -31,26 +31,40 @@ func (l *Lexer) readChar() {
 func (l Lexer) NextToken() token.Token {
 	var tok token.Token
 
+	l.skipWhiteSpace()
+
 	switch l.ch {
 	case '=':
-		tok = token.Token{Type: token.ASSIGN, Literal: "="}
+		tok = newToken(token.ASSIGN, l.ch)
 	case '!':
-		tok = token.Token{Type: token.EQ, Literal: "="}
+		tok = newToken(token.ASSIGN, l.ch)
 	case '(':
-		tok = token.Token{Type: token.EQ, Literal: "="}
+		tok = newToken(token.LPAREN, l.ch)
 	case ')':
-		tok = token.Token{Type: token.EQ, Literal: "="}
+		tok = newToken(token.RPAREN, l.ch)
 	case '{':
-		tok = token.Token{Type: token.EQ, Literal: "="}
+		tok = newToken(token.LBRACE, l.ch)
 	case '}':
-		tok = token.Token{Type: token.EQ, Literal: "="}
+		tok = newToken(token.RBRACE, l.ch)
 	case '<':
-		tok = token.Token{Type: token.EQ, Literal: "="}
+		tok = newToken(token.LT, l.ch)
 	case '>':
-		tok = token.Token{Type: token.EQ, Literal: "="}
+		tok = newToken(token.GT, l.ch)
+	case 0:
+		tok = newToken(token.EOF, l.ch)
 	default:
-		tok = token.Token{Type: token.ILLEGAL, Literal: "ILLEGAL"}
+		tok = newToken(token.ILLEGAL, l.ch)
 	}
 	l.readChar()
 	return tok
+}
+
+func newToken(tokType token.TokenType, ch byte) token.Token {
+	return token.Token{Type: tokType, Literal: string(ch)}
+}
+
+func (l *Lexer) skipWhiteSpace() {
+	for l.ch == ' ' {
+		l.readChar()
+	}
 }
