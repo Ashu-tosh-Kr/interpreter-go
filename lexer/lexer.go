@@ -29,25 +29,28 @@ func (l *Lexer) readChar() {
 }
 
 func (l Lexer) NextToken() token.Token {
+	var tok token.Token
 
 	switch l.ch {
 	case '=':
-		return token.Token{Type: token.ASSIGN, Literal: "="}
+		tok = token.Token{Type: token.ASSIGN, Literal: "="}
 	case '!':
-		return token.Token{Type: token.EQ, Literal: "="}
+		tok = token.Token{Type: token.EQ, Literal: "="}
 	case '(':
-		return token.Token{Type: token.EQ, Literal: "="}
+		tok = token.Token{Type: token.EQ, Literal: "="}
 	case ')':
-		return token.Token{Type: token.EQ, Literal: "="}
+		tok = token.Token{Type: token.EQ, Literal: "="}
 	case '{':
-		return token.Token{Type: token.EQ, Literal: "="}
+		tok = token.Token{Type: token.EQ, Literal: "="}
 	case '}':
-		return token.Token{Type: token.EQ, Literal: "="}
+		tok = token.Token{Type: token.EQ, Literal: "="}
 	case '<':
-		return token.Token{Type: token.EQ, Literal: "="}
+		tok = token.Token{Type: token.EQ, Literal: "="}
 	case '>':
-		return token.Token{Type: token.EQ, Literal: "="}
+		tok = token.Token{Type: token.EQ, Literal: "="}
 	default:
-		return token.Token{Type: token.ILLEGAL, Literal: "ILLEGAL"}
+		tok = token.Token{Type: token.ILLEGAL, Literal: "ILLEGAL"}
 	}
+	l.readChar()
+	return tok
 }
