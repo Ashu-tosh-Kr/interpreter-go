@@ -1,6 +1,8 @@
 package lexer
 
-import "github.com/Ashu-tosh-Kr/interpreter/token"
+import (
+	"github.com/Ashu-tosh-Kr/interpreter/token"
+)
 
 type Lexer struct {
 	ch           byte
@@ -28,7 +30,7 @@ func (l *Lexer) readChar() {
 	l.readPosition += 1
 }
 
-func (l Lexer) NextToken() token.Token {
+func (l *Lexer) NextToken() token.Token {
 	var tok token.Token
 
 	l.skipWhiteSpace()
@@ -73,9 +75,9 @@ func (l Lexer) NextToken() token.Token {
 		} else if isLetter(l.ch) {
 			tok.Literal = l.readIdentifier()
 			tok.Type = token.LookupIdent(tok.Literal)
-			return tok
+		} else {
+			tok = newToken(token.ILLEGAL, l.ch)
 		}
-		tok = newToken(token.ILLEGAL, l.ch)
 	}
 	l.readChar()
 	return tok
