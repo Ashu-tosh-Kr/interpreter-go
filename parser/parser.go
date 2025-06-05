@@ -54,7 +54,7 @@ func (p *Parser) parseStatement() ast.Statement {
 	case token.RETURN:
 		return p.parseReturnStatement()
 	default:
-		return nil
+		return p.parseExpressionStatement()
 	}
 }
 
@@ -91,6 +91,10 @@ func (p *Parser) parseReturnStatement() ast.Statement {
 	}
 	return stmt
 
+}
+
+func (p *Parser) parseExpressionStatement() *ast.ExpressionStatement {
+	return nil
 }
 
 func (p *Parser) curTokenIs(t token.TokenType) bool {
