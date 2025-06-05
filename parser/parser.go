@@ -8,6 +8,17 @@ import (
 	"github.com/Ashu-tosh-Kr/interpreter/token"
 )
 
+const (
+	_ int = iota
+	LOWEST
+	EQUALS      // ==
+	LESSGREATER // > or <
+	SUM         // +
+	PRODUCT     // *
+	PREFIX      // -x or !y
+	CALL        // fn(a)
+)
+
 type Parser struct {
 	l         *lexer.Lexer
 	curToken  token.Token
