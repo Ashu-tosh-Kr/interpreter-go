@@ -19,11 +19,18 @@ const (
 	CALL        // fn(a)
 )
 
+type (
+	prefixParseFn func() ast.Expression
+	infixParseFn  func(ast.Expression) ast.Expression
+)
+
 type Parser struct {
-	l         *lexer.Lexer
-	curToken  token.Token
-	peekToken token.Token
-	errors    []string
+	l              *lexer.Lexer
+	curToken       token.Token
+	peekToken      token.Token
+	errors         []string
+	prefixParseFns map[token.TokenType]prefixParseFn
+	infixParseFns  map[token.TokenType]infixParseFn
 }
 
 func New(l *lexer.Lexer) *Parser {
@@ -33,6 +40,9 @@ func New(l *lexer.Lexer) *Parser {
 	}
 	parser.nextToken()
 	parser.nextToken()
+
+	parser.prefixParseFns = make(map[token.TokenType]prefixParseFn)
+
 	return parser
 }
 
@@ -105,7 +115,19 @@ func (p *Parser) parseReturnStatement() ast.Statement {
 }
 
 func (p *Parser) parseExpressionStatement() *ast.ExpressionStatement {
-	return nil
+	stmt := &ast.ExpressionStatement{
+		Token: p.curToken,
+	}
+	stmt.Expression = p.parseExpression()
+	return stmt
+}
+
+func (p *Parser) parseExpression() ast.Expression {
+	prefix := p.prefixParseFns[p.curToken.Type]
+	if prefix == nil {
+		return nil
+	}
+	return prefix()
 }
 
 func (p *Parser) curTokenIs(t token.TokenType) bool {
@@ -134,4 +156,12 @@ func (p *Parser) peekError(t token.TokenType) {
 	err := fmt.Sprintf("expected next token to be %s, got %s instead", t, p.peekToken.Type)
 	p.errors = append(p.errors, err)
 
+}
+
+func (p *Parser) registerPrefixFn(tok token.TokenType, fn func() ast.Expression) {
+	p.prefixParseFns[tok] = fn
+}
+
+func (p *Parser) registerInfixFn(tok token.TokenType, fn func(ast.Expression) ast.Expression) {
+	p.infixParseFns[tok] = fn
 }
