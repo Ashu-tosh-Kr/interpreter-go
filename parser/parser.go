@@ -42,6 +42,7 @@ func New(l *lexer.Lexer) *Parser {
 	parser.nextToken()
 
 	parser.prefixParseFns = make(map[token.TokenType]prefixParseFn)
+	parser.registerPrefixFn(token.IDENT, parser.parseIdentifier)
 
 	return parser
 }
@@ -128,6 +129,10 @@ func (p *Parser) parseExpression() ast.Expression {
 		return nil
 	}
 	return prefix()
+}
+
+func (p *Parser) parseIdentifier() ast.Expression {
+	return &ast.Identifier{Token: p.curToken, Value: p.curToken.Literal}
 }
 
 func (p *Parser) curTokenIs(t token.TokenType) bool {
