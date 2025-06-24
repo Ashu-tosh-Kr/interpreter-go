@@ -108,7 +108,7 @@ type IntegerLiteral struct {
 	Value int64
 }
 
-func (es *IntegerLiteral) statementNode()       {}
+func (es *IntegerLiteral) expressionNode()      {}
 func (es *IntegerLiteral) TokenLiteral() string { return es.Token.Literal }
 func (es *IntegerLiteral) String() string {
 	return es.Token.Literal
