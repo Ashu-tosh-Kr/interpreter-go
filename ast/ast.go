@@ -103,13 +103,13 @@ func (i *Identifier) String() string {
 	return i.Value
 }
 
-type IntergerLiteral struct {
+type IntegerLiteral struct {
 	Token token.Token
 	Value int64
 }
 
-func (es *IntergerLiteral) statementNode()       {}
-func (es *IntergerLiteral) TokenLiteral() string { return es.Token.Literal }
-func (es *IntergerLiteral) String() string {
-	return es.Value
+func (es *IntegerLiteral) statementNode()       {}
+func (es *IntegerLiteral) TokenLiteral() string { return es.Token.Literal }
+func (es *IntegerLiteral) String() string {
+	return es.Token.Literal
 }
