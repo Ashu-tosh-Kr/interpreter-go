@@ -77,18 +77,6 @@ func (rs *ReturnStatement) String() string {
 	return out.String()
 }
 
-// Expression
-type Identifier struct {
-	Token token.Token
-	Value string
-}
-
-func (i *Identifier) expressionNode()      {}
-func (i *Identifier) TokenLiteral() string { return i.Token.Literal }
-func (i *Identifier) String() string {
-	return i.Value
-}
-
 type ExpressionStatement struct {
 	Token      token.Token // the first token of the expression
 	Expression Expression
@@ -101,4 +89,27 @@ func (es *ExpressionStatement) String() string {
 		return es.Expression.String()
 	}
 	return ""
+}
+
+// Expression
+type Identifier struct {
+	Token token.Token
+	Value string
+}
+
+func (i *Identifier) expressionNode()      {}
+func (i *Identifier) TokenLiteral() string { return i.Token.Literal }
+func (i *Identifier) String() string {
+	return i.Value
+}
+
+type IntergerLiteral struct {
+	Token token.Token
+	Value int64
+}
+
+func (es *IntergerLiteral) statementNode()       {}
+func (es *IntergerLiteral) TokenLiteral() string { return es.Token.Literal }
+func (es *IntergerLiteral) String() string {
+	return es.Value
 }
